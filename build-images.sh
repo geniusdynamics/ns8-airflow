@@ -24,7 +24,7 @@ container=$(buildah from scratch)
 # Reuse existing nodebuilder-airflow container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-airflow; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-airflow -v "${PWD}:/usr/src:Z" docker.io/library/node:26.13.0-slim
+    buildah from --name nodebuilder-airflow -v "${PWD}:/usr/src:Z" docker.io/library/node:26.15.0-slim
     buildah run nodebuilder-airflow sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
@@ -48,7 +48,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.tcp-ports-demand=1" \
     --label="org.nethserver.rootfull=0" \
     --label="org.nethserver.min-core=3.20.1" \
-    --label="org.nethserver.images=docker.io/apache/airflow:3.4.0 docker.io/library/postgres:17.12-alpine" \
+    --label="org.nethserver.images=docker.io/apache/airflow:3.4.1 docker.io/library/postgres:17.12-alpine" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
